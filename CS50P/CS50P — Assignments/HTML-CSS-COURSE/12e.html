@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <style>
+
+      div {
+        font-family: Roboto;
+      }
+
+      .frame {
+        border-width: 1px;
+        border-style: solid;
+        border-color: rgb(143, 143, 143);
+        border-radius: 4px;
+        box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.15);
+        width: 350px;
+      }
+
+      .flexbox {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        padding-left: 12px;
+        padding-right: 12px;
+        height: 35px;
+        align-items: center;
+      }
+
+      .number {
+        background-color: rgb(29, 96, 240);
+        color: white;
+        padding-top: 2px;
+        padding-bottom: 2px;
+        padding-left: 10px;
+        padding-right: 10px;
+        border-radius: 20px;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="flexbox">
+        <div class="text">Home</div>
+        <div class="number">14</div>
+      </div>
+      <div class="flexbox">
+        <div class="text">Notifications</div>
+        <div class="number">3</div>
+      </div>
+      <div class="flexbox">
+        <div class="text">Messages</div>
+        <div class="number">5</div>
+      </div>
+    </div>
+  </body>
+</html>

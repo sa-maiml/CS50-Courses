@@ -1,0 +1,30 @@
+p {
+  text-align: center;
+  font-family: Montserrat;
+  margin: 0px;
+}
+
+.title {
+  font-weight: Bold;
+  font-size: large;
+  font-size: 28px;
+}
+
+.video-description {
+  margin-top: 12px;
+}
+
+.Delivery {
+  text-decoration: underline;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.Delivery:hover {
+  opacity: 0.7;
+}
+
+.Delivery:active {
+  opacity: 0.3;
+}
+

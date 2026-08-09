@@ -1,0 +1,11 @@
+sort1 uses: bubble sort
+
+How do you know?: I ran sort1 first on both random5000.txt and random50000.txt and the running time increased by x100 which means sort1 has a O(n^2). It must either be bubble or selection sort now. However, since sort3 was faster than sort1 upon running sort3 on both txt files as well, I concluded sort1 must be bubble sort.
+
+sort2 uses: merge sort
+
+How do you know?: Unlike sort1 and sort3, the running time for sort2 only scales by x10 when you scale the amount of data from 5000 to 50000. I conclude this must be merge sort because merge sort has a O(n log n).
+
+sort3 uses: selection sort
+
+How do you know?: I ran sort3 on random5000.txt and random50000.txt as well, just like sort1, and the running time scaled by x100 too which means sort3 has a O(n^2). Since sort3 is faster than sort1, I conclude that sort3 must be selection sort.

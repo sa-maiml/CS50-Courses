@@ -1,0 +1,110 @@
+import numpy as np
+
+
+class Node:
+
+    def __init__(self, state, parent, action):
+        self.state = state   # Should ALWAYS be a tuple: (row, col)
+        self.parent = parent  # The Node we came from
+        self.action = action  # The string name of the move: "UP", etc.
+
+
+class Maze:
+
+    def __init__(self):
+        self.grid = np.array([
+            ["#", " ", " ", " ", "B"],
+            ["#", " ", "#", "#", " "],
+            [" ", " ", "#", " ", " "],
+            [" ", "#", "#", " ", "#"],
+            ["A", " ", " ", " ", "#"]
+        ])
+        self.start = (4, 0)
+        self.goal = (0, 4)
+
+    def actions(self, state):
+        """Returns a list of valid (name, coordinate) tuples."""
+
+        row, col = state
+        candidates = [("UP", (row-1, col)),
+                      ("DOWN", (row+1, col)),
+                      ("LEFT", (row, col-1)),
+                      ("RIGHT", (row, col+1))]
+
+        actions_possible = list()
+        for action in candidates:
+            # check whether new pos lands in "#" or outside the grid
+            # if not, add to list of "actions_possible"
+            act = action[1]
+            if 0 <= act[0] < self.grid.shape[0] and 0 <= act[1] < self.grid.shape[1]:
+                if self.grid[act] != "#":
+                    actions_possible.append(action)
+
+        return actions_possible
+
+    def result(self, state, action_coords):
+        """Returns the new state resulting from an action."""
+        return action_coords
+
+    def solve(self):
+        start_node = Node(self.start, None, None)
+        frontier = [start_node]
+        explored = set()
+
+        while frontier:  # Clean way to check "while len > 0"
+            removed_node = frontier.pop()
+
+            # Use .state so we don't print the memory address
+            print(f"Exploring: {removed_node.state}")
+
+            if removed_node.state == self.goal:
+                path = []
+                while removed_node is not None:
+                    # Store the state, not the whole object
+                    path.append(removed_node.state)
+                    removed_node = removed_node.parent
+                path.reverse()
+                return path
+
+            # ALWAYS add the TUPLE to the set, not the Node
+            explored.add(removed_node.state)
+
+            for action_name, action_coords in self.actions(removed_node.state):
+                neighbor_state = action_coords
+
+                # Check if we've been there or if it's already waiting in the frontier
+                if neighbor_state not in explored and not any(node.state == neighbor_state for node in frontier):
+                    neighbor_node = Node(
+                        neighbor_state, removed_node, action_name)
+                    frontier.append(neighbor_node)
+
+        print("The AI couldn't find a way out.")
+        return None
+
+
+def main():
+    # 1. Create the maze object
+    maze = Maze()
+
+    print("AI is searching for a path using DFS...")
+
+    # 2. Call the solve method
+    path = maze.solve()
+
+    # 3. Handle the results
+    if path is None:
+        print("The AI couldn't find a way out. It's trapped!")
+    else:
+        print(f"Success! Goal reached in {len(path) - 1} moves.")
+        print("Path taken:")
+        print(path)
+        # path = [(row, col), (row, col), ...]
+        path.remove(maze.start)
+        path.remove(maze.goal)
+        for coords in path:
+            maze.grid[coords] = "*"
+        print(maze.grid)
+
+
+if __name__ == "__main__":
+    main()

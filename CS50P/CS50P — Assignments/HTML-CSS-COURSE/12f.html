@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <style>
+      div {
+        font-family: Roboto;
+      }
+
+      .header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        background-color: rgb(120, 87, 178);
+        height: 50px;
+        padding-left: 14px;
+        padding-right: 8px;
+      }
+
+      .left-section {
+        color: white;
+        font-weight: 500;
+        font-size: 14px;
+      }
+
+      .search-bar {
+        width: 500px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+        padding-left: 15px;
+        border-radius: 125px;
+        border: none;
+        outline-width: 0px;
+        font-size: 14px;
+      }
+
+      .download-button {
+        background-color: rgb(120, 87, 178);
+        color: white;
+        border-width: 1px;
+        border-style: solid;
+        border-color: white;
+        border-radius: 2px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="left-section">
+        Home
+      </div>
+      <div class="middle-section">
+        <input type="text" placeholder="Search" class="search-bar">
+      </div>
+      <div class="right-section">
+        <button class="download-button">Download</button>
+      </div>
+    </div>
+  </body>
+</html>
