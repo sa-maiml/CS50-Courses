@@ -92,29 +92,43 @@ def shortest_path(source, target):
     If no possible path, returns None.
     """
 
-    start_node = Node(state=source, parent=None, action=None)
+    # 1. init frontier: StackFrontier and explored: set
+    # 2. add starting_node
+    # 3. loop:
+    #       1. pop node from frontier and add to explored
+    #       2. check if popped_node == target
+    #       3. If so, return
+    #       4. find neighbors for popped_node and append to frontier
 
-    frontier = QueueFrontier()
-    frontier.add(start_node)
+    # 1.
+    queue = QueueFrontier()
     explored = set()
 
-    while not frontier.empty():
-        node = frontier.remove()
-        if node.state == target:
-            # path
+    # 2.
+    queue.add(Node(source, None, None))
+
+    # 3.
+    while queue.frontier:
+        # 1.
+        popped_node = queue.remove()
+        explored.add(popped_node.state)
+        # 2.
+        if popped_node.state == target:
+            # 3.
             path = list()
-            while node.parent is not None:
-                e = (node.action, node.state)
-                path.append(e)
-                node = node.parent
+            while popped_node.parent is not None:
+                path.append((popped_node.action, popped_node.state))
+                popped_node = popped_node.parent
             path.reverse()
             return path
-        if node.state not in explored:
-            explored.add(node.state)
-        for movie_id, person_id in neighbors_for_person(node.state):
-            if not frontier.contains_state(person_id) and person_id not in explored:
-                child = Node(state=person_id, parent=node, action=movie_id)
-                frontier.add(child)
+        # 4.
+        for neighbor in neighbors_for_person(popped_node.state):
+            n = Node(neighbor[1], popped_node, neighbor[0])
+            if n.state not in explored and not queue.contains_state(n.state):
+                queue.add(n)
+
+    return None
+
 
 def person_id_for_name(name):
     """
